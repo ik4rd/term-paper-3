@@ -1,0 +1,3 @@
+[submodule "tbuild/tdesktop"]
+	path = tbuild/tdesktop
+	url = https://github.com/telegramdesktop/tdesktop.git

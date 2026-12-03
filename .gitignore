@@ -1,10 +1,8 @@
 .DS_Store
 /.idea/
-/out/
 
 /tbuild/Libraries/
 /tbuild/ThirdParty/
-/tbuild/tdesktop/
 /Telegram-Double-Encryption-dev/
 
 AGENTS.md
