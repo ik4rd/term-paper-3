@@ -1,0 +1,6 @@
+$pdf_mode = 1;
+$out_dir = 'support/build';
+$aux_dir = 'support/build';
+$out2_dir = '../out';
+@out2_exts = ('pdf');
+$pdflatex = 'node support/render-diagrams.mjs && pdflatex -interaction=nonstopmode -halt-on-error -synctex=1 %O %S';

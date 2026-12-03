@@ -1,9 +1,9 @@
 % Это основная команда, с которой начинается любой \LaTeX-файл. Она отвечает за тип документа, с которым связаны основные правил оформления текста.
 \documentclass{article}
 
-% Локальные стилевые пакеты находятся в styles/.
+% Локальные стилевые пакеты находятся в support/styles/.
 \makeatletter
-\def\input@path{{styles/}}
+\def\input@path{{support/styles/}}
 \makeatother
 
 % Здесь идет преамбула документа, тут пишутся команды, которые настраивают LaTeX окружение, подключаете внешние пакеты, определяете свои команды и окружения. В данном случае я это делаю в отдельных файлах, а тут подключаю эти файлы.
@@ -11,10 +11,10 @@
 % Здесь я подключаю разные стилевые пакеты. Например возможности набирать особые символы или возможность компилировать русский текст. Подробное описание внутри.
 \usepackage{packages}
 
-% latexmk рендерит схемы из diagrams/
-\input{build/d2/dependencies.tex}
+% latexmk рендерит схемы из diagrams/.
+\input{support/build/d2/dependencies.tex}
 \newcommand{\includediagram}[1]{%
-	\IfFileExists{diagrams/#1}{\includegraphics[scale=.42]{build/d2/#1.pdf}}{%
+	\IfFileExists{diagrams/#1}{\includegraphics[scale=.42]{support/build/d2/#1.pdf}}{%
 		\PackageError{diagrams}{Missing source diagrams/#1}{Add the D2 source file to diagrams/}}%
 }
 

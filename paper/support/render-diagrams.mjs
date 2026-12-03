@@ -13,21 +13,28 @@ function ignoreMissing(error) {
   if (error.code !== "ENOENT") throw error;
 }
 
-const stylePath = "styles/diagram.d2";
-const outputDir = "build/d2";
+const stylePath = "support/styles/diagram.d2";
+const sourceDir = "diagrams";
+const outputDir = "support/build/d2";
 const sources = (
-  await readdir("diagrams", { withFileTypes: true, recursive: true })
+  await readdir(sourceDir, { withFileTypes: true, recursive: true })
 )
   .filter((entry) => entry.isFile() && entry.name.endsWith(".d2"))
   .map((entry) => `${entry.parentPath}/${entry.name}`);
 const inputs = [stylePath, ...sources];
-const dependencies = [...inputs, "package-lock.json", "render-diagrams.mjs"];
+const dependencies = [
+  ...inputs,
+  "support/package-lock.json",
+  "support/render-diagrams.mjs",
+];
 const timestamps = await Promise.all(dependencies.map((path) => stat(path)));
 const newestInput = Math.max(...timestamps.map((file) => file.mtimeMs));
 const jobs = [];
 
-for (const input of sources.filter((path) => /^diagrams\/[^/]+$/.test(path))) {
-  const output = `${outputDir}/${input.slice("diagrams/".length)}.pdf`;
+for (const input of sources) {
+  const name = input.slice(sourceDir.length + 1);
+  if (name.includes("/")) continue;
+  const output = `${outputDir}/${name}.pdf`;
   const existing = await stat(output).catch(ignoreMissing);
   if (!existing || existing.mtimeMs < newestInput) jobs.push({ input, output });
 }
