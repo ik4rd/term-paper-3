@@ -11,6 +11,13 @@
 % Здесь я подключаю разные стилевые пакеты. Например возможности набирать особые символы или возможность компилировать русский текст. Подробное описание внутри.
 \usepackage{packages}
 
+% latexmk рендерит схемы из diagrams/
+\input{build/d2/dependencies.tex}
+\newcommand{\includediagram}[1]{%
+	\IfFileExists{diagrams/#1}{\includegraphics[scale=.42]{build/d2/#1.pdf}}{%
+		\PackageError{diagrams}{Missing source diagrams/#1}{Add the D2 source file to diagrams/}}%
+}
+
 % Здесь я определяю разные окружения, например, теоремы, определения, замечания и так далее. У этих окружений разные стили оформления, кроме того, эти окружения могут быть нумерованными или нет. Все подробно объяснено внутри.
 \usepackage{environments}
 
