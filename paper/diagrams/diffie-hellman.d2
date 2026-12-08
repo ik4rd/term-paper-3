@@ -1,0 +1,11 @@
+direction: right
+
+sender: "Клиент 1 (секрет a)"
+server: Сервер
+recipient: "Клиент 2 (секрет b)"
+
+sender -> server: "A = g^a mod p"
+server -> recipient: A
+
+recipient -> server: "B = g^b mod p"
+server -> sender: B

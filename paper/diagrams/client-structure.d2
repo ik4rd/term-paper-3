@@ -1,0 +1,20 @@
+direction: down
+
+app: "Приложение (Core::Application)"
+domain: "Аккаунты (Main::Domain)"
+account: "Аккаунт (Main::Account)"
+ui: Окно и навигация
+storage: Локальное хранилище
+network: "Сеть (MTP::Instance)"
+session: "Сессия (Main::Session)"
+data: Чаты и сообщения
+files: Отправка и скачивание файлов
+
+app -> domain -> account
+app -> ui
+account -> storage
+account -> network
+account -> session: после входа
+ui -> session: обращается к сессии
+session -> data
+session -> files

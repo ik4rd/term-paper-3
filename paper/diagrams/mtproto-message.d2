@@ -1,0 +1,24 @@
+direction: down
+
+message: "Сообщение MTProto 2.0" {
+  direction: down
+
+  header: "Внешний заголовок" {
+    direction: right
+    auth_key_id: "auth_key_id \n 64 бита (SHA-1)"
+    msg_key: "msg_key \n 128 бит"
+  }
+
+  body: "Зашифрованный блок, AES-256-IGE" {
+    direction: down
+    salt: "server salt \n 64 бита"
+    session_id: "session_id \n 64 бита"
+    msg_id: "msg_id \n 64 бита"
+    seq_no: "seq_no \n 32 бита"
+    length: "message_data_length \n 32 бита"
+    data: message_data
+    padding: "padding \n 12..1024 байта"
+  }
+
+  header -> body
+}
