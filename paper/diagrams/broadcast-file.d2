@@ -3,11 +3,7 @@ direction: right
 sender: Клиент
 server: Сервер
 
-first: Слушатель 1
-more: ... {shape: text}
-last: Слушатель N
+recipients: "Получатель 1   …   Получатель N"
 
 sender -> server: send
-server -> first: receive
-first -> more: {style.opacity: 0}
-more -> last: {style.opacity: 0}
+server -> recipients: каждому
